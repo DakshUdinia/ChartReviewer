@@ -1,0 +1,127 @@
+bot:
+  mode: scalping
+  http_host: 0.0.0.0
+  http_port: 8000
+  dry_run: true
+
+analysis:
+  poll_interval_s: 10
+  max_symbols: 6
+  default_timeframes: [1m, 5m]
+  default_indicators:
+    - rsi14
+    - macd
+    - ema9
+    - ema21
+    - ema50
+    - bollinger_bands
+    - atr14
+    - volume_sma20
+    - stochastic
+
+exchanges:
+  binance:
+    enabled: true
+    rest_base: https://api.binance.com
+    ws_base: wss://stream.binance.com:9443/stream
+    rate_limit_per_minute: 1200
+  coinbase:
+    enabled: true
+    rest_base: https://api.exchange.coinbase.com
+    rate_limit_per_minute: 300
+
+symbols:
+  - BTCUSDT
+  - ETHUSDT
+  - SOLUSDT
+  - XRPUSDT
+
+filters:
+  trend:
+    enabled: true
+    primary_tf: 1m
+    align_tfs: [5m, 15m]
+  volatility:
+    enabled: true
+    min_atr_pct: 0.02
+    max_atr_pct: 2.0
+  volume:
+    enabled: true
+    min_ratio: 1.2
+    volume_tf: 1m
+  spread:
+    enabled: true
+    max_spread_pct: 0.05
+  microstructure:
+    enabled: true
+    order_book_depth: 10
+    imbalance_threshold: 1.5
+    tick_surge_pct: 0.05
+    cvd_window_seconds: 60
+    ws_retry_delay_s: 5.0
+
+microstructure:
+  enabled: true
+  order_book_depth: 10
+  imbalance_threshold: 1.5
+  tick_surge_pct: 0.05
+  cvd_window_seconds: 60
+
+ta_sl:
+  default:
+    atr_multiple_tp: 1.5
+    atr_multiple_sl: 1.0
+    atr_multiple_tp2: 2.5
+    trailing_activation_pct: 0.3
+    trailing_distance_pct: 0.15
+    max_risk_per_trade_pct: 0.5
+
+signals:
+  min_confidence: 0.3
+  require_filter_alignment: false
+  cooldown_candles: 0
+
+execution:
+  enabled: false
+  max_position_size_usdt: 50.0
+  min_position_size_usdt: 10.0
+  max_open_positions: 3
+  max_daily_trades: 50
+  tp_mode: oco
+  sl_mode: oco
+  use_futures: false
+  leverage: 1
+  auto_trade: false
+
+learning:
+  enabled: true
+  min_samples: 5
+  learning_interval: 5
+  max_adjustment_per_pass: 0.2
+  target_win_rate: 0.55
+  per_symbol_enabled: true
+  regime_aware: true
+  backtest_learning_passes: 5
+  per_trade_update: true
+
+backtest:
+  default_period_days: 7
+  min_trades_for_valid: 50
+  parameter_sweep:
+    enabled: false
+    max_combinations: 100
+
+alerts:
+  webhook_url: ""
+  min_confidence_for_alert: 0.7
+
+ai:
+  enabled: true
+  provider: gemini
+  model: gemini-2.5-flash
+  temperature: 0.3
+  max_tokens: 250000
+  timeout_s: 30
+  analysis_depth: quick
+  review_on_every_cycle: true
+  override_confidence: true

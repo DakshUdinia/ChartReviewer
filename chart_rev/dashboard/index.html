@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChartReviwer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>ChartReviwer</h1>
+    <div id="status-bar">
+      <span id="status-dot" class="dot-green"></span>
+      <span id="status-text">Initializing...</span>
+      <span id="signal-count" class="badge">0 signals</span>
+      <span id="learn-version" class="badge">v0</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <h3>Watchlist</h3>
+      <ul id="symbol-list"></ul>
+      <h3>Learning</h3>
+      <div id="learning-panel">
+        <div class="stat"><label>Version</label><span id="lrn-version">0</span></div>
+        <div class="stat"><label>Trades</label><span id="lrn-trades">0</span></div>
+        <div class="stat"><label>Win Rate</label><span id="lrn-wr">0%</span></div>
+      </div>
+    </aside>
+
+    <section class="main-panel">
+      <div class="chart-toolbar">
+        <span id="chart-symbol" class="symbol-label">BTCUSDT</span>
+        <div class="tf-buttons" id="tf-buttons">
+          <button data-tf="1m" class="active">1m</button>
+          <button data-tf="5m">5m</button>
+        </div>
+      </div>
+      <div id="tv-chart-container"><div id="tv-chart"></div></div>
+
+      <div id="signal-panel">
+        <div class="signal-row" id="signal-row">
+          <span id="sig-dir">—</span>
+          <span id="sig-conf">—</span>
+          <span id="sig-entry">—</span>
+          <span id="sig-tp">—</span>
+          <span id="sig-sl">—</span>
+          <span id="sig-rr">—</span>
+        </div>
+        <div id="sig-detail" class="detail-row"></div>
+      </div>
+
+      <div class="indicator-grid" id="indicator-grid">
+        <div class="ind-card"><label>RSI(14)</label><span id="ind-rsi">—</span></div>
+        <div class="ind-card"><label>MACD</label><span id="ind-macd">—</span></div>
+        <div class="ind-card"><label>EMA9</label><span id="ind-ema9">—</span></div>
+        <div class="ind-card"><label>EMA21</label><span id="ind-ema21">—</span></div>
+        <div class="ind-card"><label>BB %b</label><span id="ind-bb">—</span></div>
+        <div class="ind-card"><label>ATR</label><span id="ind-atr">—</span></div>
+        <div class="ind-card"><label>Vol Ratio</label><span id="ind-vol">—</span></div>
+        <div class="ind-card"><label>Trend</label><span id="ind-trend">—</span></div>
+      </div>
+
+      <div id="ai-report-panel" class="report-panel" style="display:none">
+        <div class="report-header">
+          <span class="report-title">AI Analysis</span>
+          <span id="ai-confidence-badge" class="badge"></span>
+          <span id="ai-risk-badge" class="badge"></span>
+          <span id="ai-model-badge" class="badge"></span>
+          <span id="ai-tp-badge" class="badge tp-badge" style="display:none"></span>
+          <span id="ai-sl-badge" class="badge sl-badge" style="display:none"></span>
+        </div>
+        <div id="ai-reasoning" class="report-body"></div>
+        <div id="ai-key-levels" class="report-levels"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script src="app.js?v=4"></script>
+</body>
+</html>
